@@ -14,9 +14,11 @@ related_publications: false
 
 My master's research investigated whether a quantum computer could recover **all eigenvalues of a large sparse Hermitian matrix without first preparing its eigenstates**.
 
-During my master's degree, I developed an approach in which **one computational-basis state is randomly selected and prepared for each quantum phase estimation (QPE) run**. Repeated runs probabilistically collect different eigenvalues. I also studied **sine-windowed QPE** to reduce leakage in finite-precision phase estimation, and derived an initial sparse-oracle complexity estimate.
+During my master's degree, I developed an algorithm that systematically applies quantum phase estimation (QPE) to each computational-basis state, yielding uniform average sampling weights across all eigenstates without prior knowledge of their eigenvectors. I also studied sine-windowed QPE to reduce leakage in finite-precision phase estimation and derived an initial sparse-oracle complexity estimate.
 
-**After graduation**, I re-examined the **minimum spectral gap** as a resolution bottleneck, explored **QSVT-based spectral transformations** as a possible way to address it, and assessed QPE performance through **numerical simulations, hardware-noise modeling, and separate experiments on real QPUs**. These subsequent investigations shifted my attention from idealized query complexity toward quantum algorithms that remain useful under realistic precision and hardware constraints.
+**After graduation**, I identified two major computational bottlenecks: the precision required to distinguish closely spaced eigenvalues and the redundant sampling of previously identified eigenvalues. To address these limitations, I explored QSVT-based eigenvalue transformations to enlarge eigenvalue gaps and polynomial filtering to suppress previously identified eigenstate components. However, the additional computational resources required by these approaches limited their potential runtime improvements.
+
+I also assessed QPE performance through numerical simulations, hardware-noise modeling, and separate experiments on real QPUs. These subsequent investigations shifted my attention from idealized query complexity toward developing quantum algorithms that remain useful under realistic computational and hardware constraints.
 
 ---
 
@@ -38,7 +40,7 @@ My thesis therefore asked:
 
 > **Can the entire spectrum be reconstructed by repeatedly applying QPE to easily preparable states instead of preparing the unknown eigenstates?**
 
-### Randomly Sampling a Single Computational-Basis State
+equential Selection of Computational-Basis States
 
 Consider the spectral decomposition
 
@@ -46,30 +48,30 @@ $$
 H=\sum_{j=1}^{N}\lambda_j\lvert u_j\rangle\langle u_j\rvert.
 $$
 
-For **each QPE run**, I randomly select one index $$b$$ from the computational basis and prepare **only the corresponding basis state** $$\lvert b\rangle$$. The input is not a coherent uniform superposition of all computational-basis states.
+For each QPE run, I sequentially select an index $b$ from the computational basis and prepare only the corresponding basis state $\lvert b\rangle$, systematically covering the entire computational basis. The input is not a coherent uniform superposition of all computational-basis states.
 
-Although a single $$\lvert b\rangle$$ is a basis state in the computational basis, it can be expanded in the unknown eigenbasis of $$H$$:
+Each computational-basis state can be expanded in the unknown eigenbasis of $H$:
 
 $$
 \lvert b\rangle=\sum_{j=1}^{N}\alpha_{bj}\lvert u_j\rangle,
 \qquad \alpha_{bj}=\langle u_j\vert b\rangle.
 $$
 
-In the ideal fully resolved, nondegenerate setting, applying Hamiltonian evolution and QPE to this **single selected input** produces the eigenvalue associated with eigenstate $$j$$ with probability
+In the ideal fully resolved, nondegenerate setting, applying QPE to the selected input state produces the eigenvalue associated with eigenstate $j$ with probability
 
 $$
 P(j\mid b)=|\alpha_{bj}|^2.
 $$
 
-When $$b$$ is sampled uniformly, the orthonormality of the two bases gives
+Averaging over the complete computational basis gives
 
 $$
-P(j)=\frac{1}{N}\sum_{b=1}^{N}|\langle u_j\vert b\rangle|^2=\frac{1}{N}.
+\frac{1}{N}\sum_{b=1}^{N}P(j\mid b)
+=\frac{1}{N}\sum_{b=1}^{N}|\langle u_j\vert b\rangle|^2
+=\frac{1}{N}.
 $$
 
-Thus, averaging over **classically sampled basis-state preparations** makes each eigenvector index equally likely in the ideal case. Repeating QPE can recover the full spectrum as a sampling problem analogous to the **coupon collector problem**, provided the eigenvalues can be distinguished at the available precision. Degenerate eigenvalues are collected with probabilities proportional to their multiplicities.
-
-The superposition used **inside the phase-estimation register** of QPE is a separate aspect of the algorithm; it does not mean that the system input is a superposition of computational-basis states.
+Thus, systematically covering the computational basis ensures equal average sampling weights across all eigenstates without requiring prior knowledge of their eigenvectors. Repeated sweeps over the computational basis allow different eigenvalues to be collected, provided they can be distinguished at the available precision.
 
 ---
 
@@ -111,7 +113,9 @@ This suggested a potentially favorable scaling relative to conventional full dia
 
 ---
 
-## After My Master's Degree: The Minimum-Gap Bottleneck
+## After My Master's Degree: Computational Bottlenecks and Potential Solutions
+
+### The Minimum Eigenvalue-Gap Bottleneck
 
 I subsequently re-examined the algorithm by asking how accurately QPE must resolve the spectrum in order to identify every eigenvalue.
 
@@ -147,6 +151,28 @@ The challenge is that resolving a narrow spectral interval requires a sufficient
 
 I investigated this direction as a possible response to the bottleneck, **not as a demonstrated solution to the minimum-gap problem**.
 
+
+### Suppressing Previously Sampled Eigenvalues
+
+Another limitation of the original algorithm was that previously identified eigenvalues could be repeatedly sampled, increasing the number of QPE runs required to reconstruct the entire spectrum.
+
+To address this issue, I explored a filtering approach that suppresses the eigenstate components associated with previously identified eigenvalues before subsequent QPE runs.
+
+Let $S$ denote the set of previously identified eigenvalues. The idea was to construct a polynomial filter $f_S$ satisfying
+
+$$
+f_S(\lambda_j)\approx
+\begin{cases}
+0, & \lambda_j\in S,\\
+1, & \lambda_j\notin S.
+\end{cases}
+$$
+
+Applying this filter to the input state would suppress the amplitudes of previously identified eigenstates, allowing subsequent QPE runs to focus on eigenvalues that had not yet been observed.
+
+Although this approach could reduce redundant sampling, constructing and implementing sufficiently selective filters introduces additional computational costs, particularly when identified and unidentified eigenvalues are closely spaced. Accounting for these costs and the resources required for successful filtering, a reduction in redundant samples does not necessarily translate into an improvement in overall runtime.
+
+This investigation further highlighted the importance of evaluating quantum algorithms through their total computational costs rather than improvements to individual algorithmic components.
 ---
 
 ## After Graduation: Simulations and Real-QPU Experiments
