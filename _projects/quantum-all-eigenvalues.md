@@ -7,10 +7,10 @@ category: research
 related_publications: false
 ---
 
-{% comment %}
+<!--
 **M.S. Thesis Research and Post-Graduation Investigations**  
 [Thesis PDF](/assets/pdf/Seongmuk_khang_master_thesis.pdf)
-{% endcomment %}
+-->
 
 ## Overview
 
