@@ -9,6 +9,7 @@ related_publications: false
 
 **Independent Research · Variational Quantum Algorithms / Quantum Machine Learning**
 
+
 ## Research Motivation
 
 Shallow quantum circuits and local cost functions are widely studied as strategies for mitigating barren plateaus in variational quantum algorithms (VQAs). However, these strategies introduce another challenge arising from the spatial locality of quantum circuits.
@@ -23,6 +24,7 @@ Motivated by this limitation, I began investigating whether promoting operator s
 
 ---
 
+
 ## Initial Hypothesis: Operator Spreading and Circuit Architecture
 
 My initial hypothesis was that restricted operator propagation contributes to the spatial concentration of gradients in hardware-efficient ansätze.
@@ -31,35 +33,26 @@ In the Heisenberg picture, a cost observable is propagated backward through the 
 
 For example, consider a Z-type observable and a rotation around the Z axis:
 
-$$
-R_Z^\dagger(\theta) Z R_Z(\theta)=Z.
-$$
+$$ R_Z^\dagger(\theta) Z R_Z(\theta)=Z. $$
 
 Since the rotation commutes with the observable, it does not generate additional Pauli components.
 
 In contrast, a non-commuting rotation around the X axis gives
 
-$$
-R_X^\dagger(\theta) Z R_X(\theta)
-=
-\cos\theta\,Z+\sin\theta\,Y.
-$$
+$$ R_X^\dagger(\theta) Z R_X(\theta) = \cos\theta\,Z+\sin\theta\,Y. $$
 
 The newly generated Pauli components can spread through subsequent entangling gates. For example,
 
-$$
-CZ(Y\otimes I)CZ=Y\otimes Z,
-$$
+$$ CZ(Y\otimes I)CZ=Y\otimes Z, $$
 
 whereas
 
-$$
-CZ(Z\otimes I)CZ=Z\otimes I.
-$$
+$$ CZ(Z\otimes I)CZ=Z\otimes I. $$
 
 These observations motivated me to investigate local non-commuting gate blocks designed to modify operator propagation and strengthen the gradients of parameters distant from the cost support.
 
 ---
+
 
 ## Local Non-Commuting Block Design
 
@@ -67,14 +60,7 @@ The baseline hardware-efficient ansatz consists of layers of single-qubit $$R_Y$
 
 For a bond $$(a,b)$$ in layer $$\ell$$, the implemented block is
 
-$$
-\begin{aligned}
-V_\ell^{(a,b)}={}&
-R_Y^{(a)}(\phi_{\ell,3})R_Y^{(b)}(\phi_{\ell,4})\\
-&\times\mathrm{CNOT}_{a\to b}\\
-&\times R_X^{(a)}(\phi_{\ell,1})R_X^{(b)}(\phi_{\ell,2}).
-\end{aligned}
-$$
+$$ \begin{aligned} V_\ell^{(a,b)}={}& R_Y^{(a)}(\phi_{\ell,3})R_Y^{(b)}(\phi_{\ell,4})\\ &\times\mathrm{CNOT}_{a\to b}\\ &\times R_X^{(a)}(\phi_{\ell,1})R_X^{(b)}(\phi_{\ell,2}). \end{aligned} $$
 
 The gates act from right to left, and the additional angles are independently initialized from a uniform distribution on $$[0,2\pi)$$.
 
@@ -82,16 +68,12 @@ For generic angles, this block mixes some Pauli strings outside the $$Z$$-diagon
 
 I examined several spatial arrangements, including a central block, two off-center blocks (the binary layout), three blocks, and staggered placements across layers. I also investigated restricting the blocks to selected layers rather than inserting them throughout the circuit.
 
+
 ### Dynamical Lie Algebra
 
 An important characteristic of the tested modifications is that they preserve the full dynamical Lie algebra of the baseline ansatz:
 
-$$
-\mathfrak g_{\mathrm{modified}}
-=
-\mathfrak g_{\mathrm{baseline}}
-=\mathfrak{su}(2^N),
-$$
+$$ \mathfrak g_{\mathrm{modified}} = \mathfrak g_{\mathrm{baseline}} =\mathfrak{su}(2^N), $$
 
 up to physically irrelevant global phases. Thus, the modifications investigate changes in finite-depth operator propagation without restricting the dynamical Lie algebra, unlike approaches that deliberately impose symmetry constraints on the accessible dynamics.
 
@@ -99,46 +81,34 @@ However, equality of the dynamical Lie algebras does not imply equality of the s
 
 ---
 
+
 ## Spatial Gradient Diagnostics
 
 To distinguish spatial redistribution from actual gradient enhancement, I used complementary diagnostics that quantify both the magnitude and the spatial distribution of gradients.
+
 
 ### 1. Per-Qubit and Total Gradient Energy
 
 Let $$g_\mu=\partial C/\partial\theta_\mu$$ denote the gradient of parameter $$\theta_\mu$$, and let $$q(\mu)$$ denote its associated qubit. The per-qubit gradient energy is
 
-$$
-G_q^2=\sum_{\mu:q(\mu)=q}g_\mu^2.
-$$
+$$ G_q^2=\sum_{\mu:q(\mu)=q}g_\mu^2. $$
 
 The total gradient energy is
 
-$$
-G_{\mathrm{tot}}^2=\sum_{q=1}^{N}G_q^2.
-$$
+$$ G_{\mathrm{tot}}^2=\sum_{q=1}^{N}G_q^2. $$
 
 These quantities measure the absolute squared gradient magnitude associated with individual qubits and the entire circuit, respectively.
+
 
 ### 2. Center–Edge Gradient Bias
 
 To compare regions containing different numbers of parameters, let $$S_i$$ denote the set of parameters associated with region $$i$$. Define the mean per-parameter gradient energy in that region as
 
-$$
-\bar\Delta_i(\boldsymbol\theta)
-=
-\frac{1}{|S_i|}\sum_{\mu\in S_i}g_\mu^2.
-$$
+$$ \bar\Delta_i(\boldsymbol\theta) = \frac{1}{|S_i|}\sum_{\mu\in S_i}g_\mu^2. $$
 
 The spatial gradient bias between regions $$i$$ and $$j$$ is defined as
 
-$$
-B_{i\to j}
-=
-\log_{10}\left(
-\frac{\mathbb E[\bar\Delta_i]}
-{\mathbb E[\bar\Delta_j]}
-\right),
-$$
+$$ B_{i\to j} = \log_{10}\left( \frac{\mathbb E[\bar\Delta_i]} {\mathbb E[\bar\Delta_j]} \right), $$
 
 where the expectation is taken over independent initializations or independent optimization runs, and the logarithm is defined for positive regional means.
 
@@ -146,32 +116,27 @@ For a one-dimensional chain, I compare the two central qubits with the first and
 
 Importantly, a reduction in this relative measure can result from either enhanced edge gradients or suppressed central gradients. It therefore needs to be interpreted together with absolute gradient energies.
 
+
 ### 3. Gradient Entropy
 
 For nonzero total gradient energy, define the normalized gradient energy on each qubit as
 
-$$
-f_q=\frac{G_q^2}{G_{\mathrm{tot}}^2},
-\qquad \sum_q f_q=1.
-$$
+$$ f_q=\frac{G_q^2}{G_{\mathrm{tot}}^2}, \qquad \sum_q f_q=1. $$
 
 The gradient entropy is
 
-$$
-H_{\mathrm{grad}}=-\sum_q f_q\log f_q,
-$$
+$$ H_{\mathrm{grad}}=-\sum_q f_q\log f_q, $$
 
 with $$0\log 0=0$$. This entropy approaches its maximum of $$\log N$$ for a spatially uniform energy distribution and is smaller when gradients are concentrated on a few qubits.
 
 Like the center–edge bias, gradient entropy characterizes the distribution of gradient energy rather than its absolute scale.
 
+
 ### 4. Comparative Evaluation Protocol
 
 When additional block parameters $$\boldsymbol\phi$$ are introduced, I distinguish their gradients from those of the original brickwork parameters $$\boldsymbol\theta$$:
 
-$$
-G_q^2=G_{q,\theta}^2+G_{q,\phi}^2.
-$$
+$$ G_q^2=G_{q,\theta}^2+G_{q,\phi}^2. $$
 
 This separation prevents gradients associated with newly introduced parameters from being mistaken for enhanced gradients of the original circuit parameters.
 
@@ -180,6 +145,7 @@ I also compare circuit layouts at matched cost values during optimization, rathe
 As a complementary diagnostic, I track the learning trajectories of individual bond observables, such as $$\langle Z_q Z_{q+1}\rangle$$, to examine how the local observables evolve across the circuit. For the studied window-local Ising cost, the bonds within the cost window approach their target values, while unconstrained edge bonds remain close to their initial values. This observation is specific to the objective used; it does not imply that the unconstrained bonds should converge to the same target.
 
 ---
+
 
 ## Numerical Investigation
 
@@ -199,6 +165,7 @@ These results were obtained from exact state-vector gradients over 4,096 random 
 
 Although the gradient distribution became relatively more balanced, the absolute gradient energy of distant parameters decreased. The reduction in spatial imbalance therefore resulted from stronger suppression of central gradients rather than enhancement of distant gradients.
 
+
 ### Circuit Depth Dependence
 
 Further experiments revealed that the effects of local circuit modifications depend strongly on circuit depth.
@@ -215,7 +182,9 @@ These findings led me to investigate a more fundamental question:
 
 ---
 
+
 ## Mathematical Framework
+
 
 ### 1. General Gradient Representation
 
@@ -223,69 +192,35 @@ Consider a parameterized quantum circuit $$U(\boldsymbol{\theta})$$ and a local 
 
 The cost function is defined as
 
-$$
-C(\boldsymbol{\theta})
-=
-\langle 0^{\otimes N}|
-U^\dagger(\boldsymbol{\theta})
-O
-U(\boldsymbol{\theta})
-|0^{\otimes N}\rangle.
-$$
+$$ C(\boldsymbol{\theta}) = \langle 0^{\otimes N}| U^\dagger(\boldsymbol{\theta}) O U(\boldsymbol{\theta}) |0^{\otimes N}\rangle. $$
 
 The gradient associated with an individual parameter $$\theta_\mu$$ is
 
-$$
-g_\mu(\boldsymbol{\theta})
-=
-\frac{\partial C(\boldsymbol{\theta})}
-{\partial\theta_\mu}.
-$$
+$$ g_\mu(\boldsymbol{\theta}) = \frac{\partial C(\boldsymbol{\theta})} {\partial\theta_\mu}. $$
 
 Separating the circuit at the corresponding parameterized gate gives
 
-$$
-U(\boldsymbol{\theta})
-=
-U_{>\mu}
-e^{-i\theta_\mu A_\mu/2}
-U_{<\mu},
-$$
+$$ U(\boldsymbol{\theta}) = U_{>\mu} e^{-i\theta_\mu A_\mu/2} U_{<\mu}, $$
 
 where $$A_\mu$$ is the Hermitian generator of the gate and $$\theta_\mu$$ occurs only in that gate.
 
 Defining the backward-propagated cost observable as
 
-$$
-O_{>\mu}=U_{>\mu}^\dagger O U_{>\mu},
-$$
+$$ O_{>\mu}=U_{>\mu}^\dagger O U_{>\mu}, $$
 
 and the forward-propagated quantum state immediately after the parameterized gate as $$\rho_{\leq\mu}$$, differentiation of the cost function gives the exact identity
 
-$$
-g_\mu
-=
-\frac{i}{2}
-\operatorname{Tr}
-\left(
-\rho_{\leq\mu}
-[A_\mu,O_{>\mu}]
-\right).
-$$
+$$ g_\mu = \frac{i}{2} \operatorname{Tr} \left( \rho_{\leq\mu} [A_\mu,O_{>\mu}] \right). $$
 
 This expression shows that an individual gradient depends on both the backward-propagated observable and the forward-propagated quantum state.
 
 For a parameter outside the backward causal light cone of the observable,
 
-$$
-[A_\mu,O_{>\mu}]=0,
-$$
+$$ [A_\mu,O_{>\mu}]=0, $$
 
 and therefore
 
-$$
-g_\mu=0.
-$$
+$$ g_\mu=0. $$
 
 However, even when the commutator is nonzero, its expectation value in the forward-propagated state can be small or vanish.
 
@@ -293,89 +228,48 @@ Consequently, operator spreading alone is insufficient to characterize individua
 
 ---
 
+
 ### 2. Pauli Decomposition of Individual Gradients
 
 To investigate this relationship more explicitly, I expanded the backward-propagated observable in the Pauli basis:
 
-$$
-O_{>\mu}=\sum_\alpha c_\alpha P_\alpha,
-$$
+$$ O_{>\mu}=\sum_\alpha c_\alpha P_\alpha, $$
 
 where
 
-$$
-P_\alpha\in\{I,X,Y,Z\}^{\otimes N}.
-$$
+$$ P_\alpha\in\{I,X,Y,Z\}^{\otimes N}. $$
 
 Substituting this expansion into the gradient identity gives
 
-$$
-g_\mu
-=
-\frac{i}{2}
-\sum_\alpha c_\alpha
-\operatorname{Tr}
-\left(
-\rho_{\leq\mu}[A_\mu,P_\alpha]
-\right).
-$$
+$$ g_\mu = \frac{i}{2} \sum_\alpha c_\alpha \operatorname{Tr} \left( \rho_{\leq\mu}[A_\mu,P_\alpha] \right). $$
 
 For a Pauli-generated gate, only Pauli components that anticommute with the gate generator can contribute to the gradient.
 
 Defining
 
-$$
-\mathcal A_\mu
-=
-\{\alpha:\{A_\mu,P_\alpha\}=0\},
-$$
+$$ \mathcal A_\mu = \{\alpha:\{A_\mu,P_\alpha\}=0\}, $$
 
 and
 
-$$
-m_\alpha
-=
-\operatorname{Tr}
-\left(
-\rho_{\leq\mu}iA_\mu P_\alpha
-\right),
-$$
+$$ m_\alpha = \operatorname{Tr} \left( \rho_{\leq\mu}iA_\mu P_\alpha \right), $$
 
 the gradient can be expressed as
 
-$$
-g_\mu
-=
-\sum_{\alpha\in\mathcal A_\mu}
-c_\alpha m_\alpha.
-$$
+$$ g_\mu = \sum_{\alpha\in\mathcal A_\mu} c_\alpha m_\alpha. $$
 
 Here, $$c_\alpha$$ represents the coefficient of a backward-propagated Pauli component, while $$m_\alpha$$ represents the expectation value of the corresponding gradient observable in the forward-propagated state.
 
 Squaring the gradient gives
 
-$$
-g_\mu^2=D_\mu+I_\mu,
-$$
+$$ g_\mu^2=D_\mu+I_\mu, $$
 
 where
 
-$$
-D_\mu
-=
-\sum_{\alpha\in\mathcal A_\mu}
-c_\alpha^2m_\alpha^2
-$$
+$$ D_\mu = \sum_{\alpha\in\mathcal A_\mu} c_\alpha^2m_\alpha^2 $$
 
 and
 
-$$
-I_\mu
-=
-2\sum_{\substack{\alpha<\beta\\
-\alpha,\beta\in\mathcal A_\mu}}
-c_\alpha c_\beta m_\alpha m_\beta.
-$$
+$$ I_\mu = 2\sum_{\substack{\alpha<\beta\\ \alpha,\beta\in\mathcal A_\mu}} c_\alpha c_\beta m_\alpha m_\beta. $$
 
 The first term represents the incoherent contributions of individual Pauli components, while the second represents interference among those contributions.
 
@@ -383,7 +277,9 @@ This expression provides a common starting point for analyzing gradients at rand
 
 ---
 
+
 ## Gradient Analysis at Initialization
+
 
 ### Operator Reach and State Visibility
 
@@ -391,25 +287,15 @@ By applying established Pauli-path second-moment methods to individual parameter
 
 For the circuit architectures studied, consisting of independently initialized uniform-angle Pauli rotations and Clifford gates satisfying the relevant layer conditions, the cross terms vanish in the ensemble average:
 
-$$
-\mathbb E[I_\mu]=0.
-$$
+$$ \mathbb E[I_\mu]=0. $$
 
 Consequently,
 
-$$
-\mathbb E[g_\mu^2]
-=
-\mathbb E[D_\mu].
-$$
+$$ \mathbb E[g_\mu^2] = \mathbb E[D_\mu]. $$
 
 For a Pauli cost observable $$O=aP_0$$, the gradient second moment admits an exact probabilistic representation:
 
-$$
-\boxed{
-\mathbb E[g_\mu^2]=a^2R_\mu V_\mu
-}
-$$
+$$ \boxed{ \mathbb E[g_\mu^2]=a^2R_\mu V_\mu } $$
 
 where:
 
@@ -422,34 +308,18 @@ Importantly, reach and visibility are not assumed to be independent.
 
 The resulting Pauli-path analysis was validated against exact state-vector gradient calculations at the individual-parameter level.
 
+
 ### Reach–Visibility Competition
 
 The factorized expression provides an explanation for why enhanced operator spreading does not necessarily increase gradient magnitudes.
 
 For the same cost observable, comparing a modified circuit with the baseline gives
 
-$$
-\frac{
-\mathbb E[g_{\mu,\mathrm{modified}}^2]
-}{
-\mathbb E[g_{\mu,\mathrm{baseline}}^2]
-}
-=
-\frac{R_{\mu,\mathrm{modified}}}
-{R_{\mu,\mathrm{baseline}}}
-\frac{V_{\mu,\mathrm{modified}}}
-{V_{\mu,\mathrm{baseline}}}.
-$$
+$$ \frac{ \mathbb E[g_{\mu,\mathrm{modified}}^2] }{ \mathbb E[g_{\mu,\mathrm{baseline}}^2] } = \frac{R_{\mu,\mathrm{modified}}} {R_{\mu,\mathrm{baseline}}} \frac{V_{\mu,\mathrm{modified}}} {V_{\mu,\mathrm{baseline}}}. $$
 
 Equivalently, when the relevant quantities are positive,
 
-$$
-\Delta\log\mathbb E[g_\mu^2]
-=
-\Delta\log R_\mu
-+
-\Delta\log V_\mu.
-$$
+$$ \Delta\log\mathbb E[g_\mu^2] = \Delta\log R_\mu + \Delta\log V_\mu. $$
 
 Gradient enhancement therefore requires the gain in operator reach to outweigh any accompanying loss of state visibility.
 
@@ -461,47 +331,38 @@ This accounts for the observed depth-dependent enhancement and suppression of di
 
 ---
 
+
 ## Global Cost Functions and Fundamental Limitations
 
 The preceding analysis concerns how local circuit modifications change finite-depth gradient distributions. I also investigated whether these modifications could alter the exponential gradient suppression associated with global cost observables in the deep-circuit regime.
+
 
 ### Pauli-Path Stationary Distribution
 
 Under the initialization and circuit conditions described above, the second moments of Pauli coefficients can be represented by a stochastic process on nonidentity Pauli strings. Its transition matrices are doubly stochastic, so the uniform distribution
 
-$$
-\pi^*(\alpha)=\frac{1}{4^N-1}
-$$
+$$ \pi^*(\alpha)=\frac{1}{4^N-1} $$
 
 is stationary. For the layouts examined, the Pauli-path distribution converges to this stationary distribution as circuit depth increases at fixed $$N$$.
 
-For the input state $$|0\rangle^{\otimes N}$$, a nonidentity Pauli string has a nonzero expectation value only if it consists entirely of $$I$$ and $$Z$$ operators. There are $$2^N-1$$ such strings among the $$4^N-1$$ nonidentity strings. Hence, at stationarity,
+For the input state $$\lvert 0\rangle^{\otimes N}$$, a nonidentity Pauli string has a nonzero expectation value only if it consists entirely of $$I$$ and $$Z$$ operators. There are $$2^N-1$$ such strings among the $$4^N-1$$ nonidentity strings. Hence, at stationarity,
 
-$$
-\Pr_{\pi^*}(\mathsf Z_{\mathrm{in}})
-=\frac{2^N-1}{4^N-1}
-=\frac{1}{2^N+1}.
-$$
+$$ \Pr_{\pi^*}(\mathsf Z_{\mathrm{in}}) =\frac{2^N-1}{4^N-1} =\frac{1}{2^N+1}. $$
 
 For a traceless cost observable with squared Pauli norm
 
-$$
-a^2=2^{-N}\operatorname{Tr}(O^2),
-$$
+$$ a^2=2^{-N}\operatorname{Tr}(O^2), $$
 
 the corresponding stationary cost variance is
 
-$$
-\operatorname{Var}(C)=\frac{a^2}{2^N+1}.
-$$
+$$ \operatorname{Var}(C)=\frac{a^2}{2^N+1}. $$
 
 For parameters sufficiently far from both ends of a deep circuit, such that both circuit segments have mixed, the gradient second moment approaches the familiar deep-circuit scale
 
-$$
-\mathbb E[g_\mu^2]\simeq\frac{a^2}{2(2^N+1)}.
-$$
+$$ \mathbb E[g_\mu^2]\simeq\frac{a^2}{2(2^N+1)}. $$
 
 For a normalized Pauli cost, such as the global observable $$O=Z^{\otimes N}$$, this is exponentially small in the number of qubits.
+
 
 ### Implications for Circuit Modifications
 
@@ -513,7 +374,9 @@ The stationary analysis concerns increasing depth at fixed system size. It does 
 
 ---
 
+
 ## Gradient Analysis During Optimization
+
 
 ### Three-Factor Gradient Decomposition
 
@@ -523,50 +386,23 @@ As parameters are updated according to the cost function, correlations can devel
 
 To analyze individual trained circuits, I returned to the exact expression
 
-$$
-g_\mu^2=D_\mu+I_\mu.
-$$
+$$ g_\mu^2=D_\mu+I_\mu. $$
 
 Defining the total backward Pauli weight associated with anticommuting components as
 
-$$
-W_\mu
-=
-\sum_{\alpha\in\mathcal A_\mu}
-c_\alpha^2,
-$$
+$$ W_\mu = \sum_{\alpha\in\mathcal A_\mu} c_\alpha^2, $$
 
 the incoherent contribution can be expressed as
 
-$$
-D_\mu
-=
-W_\mu
-\sum_{\alpha\in\mathcal A_\mu}
-\frac{c_\alpha^2}{W_\mu}m_\alpha^2.
-$$
+$$ D_\mu = W_\mu \sum_{\alpha\in\mathcal A_\mu} \frac{c_\alpha^2}{W_\mu}m_\alpha^2. $$
 
 I further defined a coherent interference factor:
 
-$$
-\chi_\mu
-=
-\frac{g_\mu^2}{D_\mu}
-=
-1+\frac{I_\mu}{D_\mu}.
-$$
+$$ \chi_\mu = \frac{g_\mu^2}{D_\mu} = 1+\frac{I_\mu}{D_\mu}. $$
 
 For nonzero denominators, these definitions give the exact three-factor decomposition
 
-$$
-\boxed{
-g_\mu^2
-=
-W_\mu
-\frac{D_\mu}{W_\mu}
-\chi_\mu
-}
-$$
+$$ \boxed{ g_\mu^2 = W_\mu \frac{D_\mu}{W_\mu} \chi_\mu } $$
 
 The three factors have distinct mathematical interpretations:
 
@@ -578,18 +414,10 @@ The three factors have distinct mathematical interpretations:
 
 In particular,
 
-$$
-\begin{cases}
-0\leq\chi_\mu<1
-&\text{Destructive interference},\\
-\chi_\mu=1
-&\text{Zero net interference},\\
-\chi_\mu>1
-&\text{Constructive interference}.
-\end{cases}
-$$
+$$ \begin{cases} 0\leq\chi_\mu<1 &\text{Destructive interference},\\ \chi_\mu=1 &\text{Zero net interference},\\ \chi_\mu>1 &\text{Constructive interference}. \end{cases} $$
 
 This decomposition reveals that even when individual Pauli contributions are substantial, their coherent cancellation can result in a small total gradient.
+
 
 ### Spatially Uneven Gradient Cancellation
 
@@ -605,34 +433,22 @@ These results indicate that the spatial structure of gradients during optimizati
 
 ---
 
+
 ## Quantitative Analysis of Gradient Imbalance During Optimization
 
 To quantify the relative contributions of the three factors, I extended the decomposition to regional gradient statistics. For region $$i$$, let $$\overline W_i$$, $$\overline D_i$$, and $$\overline{g^2}_i$$ denote the per-parameter averages of the corresponding quantities, further averaged over independent runs.
 
 Where the relevant denominators are positive, define
 
-$$
-\overline V_i=\frac{\overline D_i}{\overline W_i},
-\qquad
-\overline\chi_i=\frac{\overline{g^2}_i}{\overline D_i}.
-$$
+$$ \overline V_i=\frac{\overline D_i}{\overline W_i}, \qquad \overline\chi_i=\frac{\overline{g^2}_i}{\overline D_i}. $$
 
 Then
 
-$$
-\overline{g^2}_i=\overline W_i\,\overline V_i\,\overline\chi_i.
-$$
+$$ \overline{g^2}_i=\overline W_i\,\overline V_i\,\overline\chi_i. $$
 
 The center–edge gradient bias can therefore be decomposed additively as
 
-$$
-\begin{aligned}
-B_{\mathrm{center}\to\mathrm{edge}}
-={}&\log_{10}\frac{\overline W_c}{\overline W_e}\\
-&+\log_{10}\frac{\overline V_c}{\overline V_e}\\
-&+\log_{10}\frac{\overline\chi_c}{\overline\chi_e}.
-\end{aligned}
-$$
+$$ \begin{aligned} B_{\mathrm{center}\to\mathrm{edge}} ={}&\log_{10}\frac{\overline W_c}{\overline W_e}\\ &+\log_{10}\frac{\overline V_c}{\overline V_e}\\ &+\log_{10}\frac{\overline\chi_c}{\overline\chi_e}. \end{aligned} $$
 
 Here, $$c$$ and $$e$$ denote the center and edge regions, respectively. The quantities $$\overline V_i$$ and $$\overline\chi_i$$ are ratios of aggregated quantities, not arithmetic means of the individual visibility or interference factors.
 
@@ -653,6 +469,7 @@ This is an attribution within the exact Pauli decomposition of the measured grad
 
 ---
 
+
 ## Key Findings
 
 - **Absence of barren plateaus does not guarantee spatially distributed gradient signals.** Individual local cost observables can remain weakly sensitive to distant parameters even within their causal light cones.
@@ -669,6 +486,7 @@ This is an attribution within the exact Pauli decomposition of the measured grad
 
 ---
 
+
 ## Research Implications
 
 This research began with an attempt to extend the effective range of local gradient signals through circuit modifications and developed into a broader mathematical investigation of individual gradient formation.
@@ -680,6 +498,7 @@ The analysis also provides spatially resolved diagnostics for distinguishing gen
 My broader research goal is to develop trainable quantum algorithms by understanding how circuit architecture, cost-function structure, and optimization dynamics jointly determine parameter sensitivity under practical resource constraints.
 
 ---
+
 
 ## Research Topics
 
