@@ -1,4 +1,3 @@
-
 ---
 layout: page
 title: Hybrid Quantum-Classical Algorithms for the Shortest Vector Problem
