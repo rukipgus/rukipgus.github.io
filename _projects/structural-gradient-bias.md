@@ -64,7 +64,7 @@ $$ \begin{aligned} V_\ell^{(a,b)}={}& R_Y^{(a)}(\phi_{\ell,3})R_Y^{(b)}(\phi_{\e
 
 The gates act from right to left, and the additional angles are independently initialized from a uniform distribution on $$[0,2\pi)$$.
 
-For generic angles, this block mixes some Pauli strings outside the $$Z$$-diagonal sector $$\{I,Z\}^{\otimes N}$$ preserved by the baseline $$R_Z$$ and $$CZ$$ gates. The resulting changes in Pauli composition can alter the spatial distribution of operator weight and the sensitivity of individual parameters. The term local non-commuting block refers to this sector mixing, rather than to non-commutation with the original cost observable itself.
+For generic angles, this block mixes some Pauli strings outside the $$Z$$-diagonal sector $$\lbrace I,Z\rbrace ^{\otimes N}$$ preserved by the baseline $$R_Z$$ and $$CZ$$ gates. The resulting changes in Pauli composition can alter the spatial distribution of operator weight and the sensitivity of individual parameters. The term local non-commuting block refers to this sector mixing, rather than to non-commutation with the original cost observable itself.
 
 I examined several spatial arrangements, including a central block, two off-center blocks (the binary layout), three blocks, and staggered placements across layers. I also investigated restricting the blocks to selected layers rather than inserting them throughout the circuit.
 
@@ -210,7 +210,7 @@ $$ O_{>\mu}=U_{>\mu}^\dagger O U_{>\mu}, $$
 
 and the forward-propagated quantum state immediately after the parameterized gate as $$\rho_{\leq\mu}$$, differentiation of the cost function gives the exact identity
 
-$$ g_\mu = \frac{i}{2} \operatorname{Tr} \left( \rho_{\leq\mu} [A_\mu,O_{>\mu}] \right). $$
+$$ g_\mu = \frac{i}{2} \mathrm{Tr} \left( \rho_{\leq\mu} [A_\mu,O_{>\mu}] \right). $$
 
 This expression shows that an individual gradient depends on both the backward-propagated observable and the forward-propagated quantum state.
 
@@ -237,25 +237,25 @@ $$ O_{>\mu}=\sum_\alpha c_\alpha P_\alpha, $$
 
 where
 
-$$ P_\alpha\in\{I,X,Y,Z\}^{\otimes N}. $$
+$$ P_\alpha\in\lbrace I,X,Y,Z\rbrace ^{\otimes N}. $$
 
 Substituting this expansion into the gradient identity gives
 
-$$ g_\mu = \frac{i}{2} \sum_\alpha c_\alpha \operatorname{Tr} \left( \rho_{\leq\mu}[A_\mu,P_\alpha] \right). $$
+$$ g_\mu = \frac{i}{2} \sum_\alpha c_\alpha \mathrm{Tr} \left( \rho_{\leq\mu}[A_\mu,P_\alpha] \right). $$
 
 For a Pauli-generated gate, only Pauli components that anticommute with the gate generator can contribute to the gradient.
 
 Defining
 
-$$ \mathcal A_\mu = \{\alpha:\{A_\mu,P_\alpha\}=0\}, $$
+$$ \mathcal{A}_\mu = \lbrace \alpha:\lbrace A_\mu,P_\alpha\rbrace =0\rbrace , $$
 
 and
 
-$$ m_\alpha = \operatorname{Tr} \left( \rho_{\leq\mu}iA_\mu P_\alpha \right), $$
+$$ m_\alpha = \mathrm{Tr} \left( \rho_{\leq\mu}iA_\mu P_\alpha \right), $$
 
 the gradient can be expressed as
 
-$$ g_\mu = \sum_{\alpha\in\mathcal A_\mu} c_\alpha m_\alpha. $$
+$$ g_\mu = \sum_{\alpha\in\mathcal{A}_\mu} c_\alpha m_\alpha. $$
 
 Here, $$c_\alpha$$ represents the coefficient of a backward-propagated Pauli component, while $$m_\alpha$$ represents the expectation value of the corresponding gradient observable in the forward-propagated state.
 
@@ -265,11 +265,11 @@ $$ g_\mu^2=D_\mu+I_\mu, $$
 
 where
 
-$$ D_\mu = \sum_{\alpha\in\mathcal A_\mu} c_\alpha^2m_\alpha^2 $$
+$$ D_\mu = \sum_{\alpha\in\mathcal{A}_\mu} c_\alpha^2m_\alpha^2 $$
 
 and
 
-$$ I_\mu = 2\sum_{\substack{\alpha<\beta\\ \alpha,\beta\in\mathcal A_\mu}} c_\alpha c_\beta m_\alpha m_\beta. $$
+$$ I_\mu = 2\sum_{\substack{\alpha<\beta\\ \alpha,\beta\in\mathcal{A}_\mu}} c_\alpha c_\beta m_\alpha m_\beta. $$
 
 The first term represents the incoherent contributions of individual Pauli components, while the second represents interference among those contributions.
 
@@ -351,11 +351,11 @@ $$ \Pr_{\pi^*}(\mathsf Z_{\mathrm{in}}) =\frac{2^N-1}{4^N-1} =\frac{1}{2^N+1}. $
 
 For a traceless cost observable with squared Pauli norm
 
-$$ a^2=2^{-N}\operatorname{Tr}(O^2), $$
+$$ a^2=2^{-N}\mathrm{Tr}(O^2), $$
 
 the corresponding stationary cost variance is
 
-$$ \operatorname{Var}(C)=\frac{a^2}{2^N+1}. $$
+$$ \mathrm{Var}(C)=\frac{a^2}{2^N+1}. $$
 
 For parameters sufficiently far from both ends of a deep circuit, such that both circuit segments have mixed, the gradient second moment approaches the familiar deep-circuit scale
 
@@ -390,11 +390,11 @@ $$ g_\mu^2=D_\mu+I_\mu. $$
 
 Defining the total backward Pauli weight associated with anticommuting components as
 
-$$ W_\mu = \sum_{\alpha\in\mathcal A_\mu} c_\alpha^2, $$
+$$ W_\mu = \sum_{\alpha\in\mathcal{A}_\mu} c_\alpha^2, $$
 
 the incoherent contribution can be expressed as
 
-$$ D_\mu = W_\mu \sum_{\alpha\in\mathcal A_\mu} \frac{c_\alpha^2}{W_\mu}m_\alpha^2. $$
+$$ D_\mu = W_\mu \sum_{\alpha\in\mathcal{A}_\mu} \frac{c_\alpha^2}{W_\mu}m_\alpha^2. $$
 
 I further defined a coherent interference factor:
 
