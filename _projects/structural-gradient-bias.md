@@ -63,9 +63,9 @@ These observations motivated me to investigate local non-commuting gate blocks d
 
 ## Local Non-Commuting Block Design
 
-The baseline hardware-efficient ansatz consists of layers of single-qubit $R_Y$ and $R_Z$ rotations and nearest-neighbor $CZ$ gates. The local modification introduces an additional trainable two-qubit block after the $CZ$ chain of a selected layer.
+The baseline hardware-efficient ansatz consists of layers of single-qubit $$R_Y$$ and $$R_Z$$ rotations and nearest-neighbor $$CZ$$ gates. The local modification introduces an additional trainable two-qubit block after the $$CZ$$ chain of a selected layer.
 
-For a bond $(a,b)$ in layer $\ell$, the implemented block is
+For a bond $$(a,b)$$ in layer $$\ell$$, the implemented block is
 
 $$
 \begin{aligned}
@@ -76,9 +76,9 @@ R_Y^{(a)}(\phi_{\ell,3})R_Y^{(b)}(\phi_{\ell,4})\\
 \end{aligned}
 $$
 
-The gates act from right to left, and the additional angles are independently initialized from a uniform distribution on $[0,2\pi)$.
+The gates act from right to left, and the additional angles are independently initialized from a uniform distribution on $$[0,2\pi)$$.
 
-For generic angles, this block mixes some Pauli strings outside the $Z$-diagonal sector $\{I,Z\}^{\otimes N}$ preserved by the baseline $R_Z$ and $CZ$ gates. The resulting changes in Pauli composition can alter the spatial distribution of operator weight and the sensitivity of individual parameters. The term local non-commuting block refers to this sector mixing, rather than to non-commutation with the original cost observable itself.
+For generic angles, this block mixes some Pauli strings outside the $$Z$$-diagonal sector $$\{I,Z\}^{\otimes N}$$ preserved by the baseline $$R_Z$$ and $$CZ$$ gates. The resulting changes in Pauli composition can alter the spatial distribution of operator weight and the sensitivity of individual parameters. The term local non-commuting block refers to this sector mixing, rather than to non-commutation with the original cost observable itself.
 
 I examined several spatial arrangements, including a central block, two off-center blocks (the binary layout), three blocks, and staggered placements across layers. I also investigated restricting the blocks to selected layers rather than inserting them throughout the circuit.
 
@@ -105,7 +105,7 @@ To distinguish spatial redistribution from actual gradient enhancement, I used c
 
 ### 1. Per-Qubit and Total Gradient Energy
 
-Let $g_\mu=\partial C/\partial\theta_\mu$ denote the gradient of parameter $\theta_\mu$, and let $q(\mu)$ denote its associated qubit. The per-qubit gradient energy is
+Let $$g_\mu=\partial C/\partial\theta_\mu$$ denote the gradient of parameter $$\theta_\mu$$, and let $$q(\mu)$$ denote its associated qubit. The per-qubit gradient energy is
 
 $$
 G_q^2=\sum_{\mu:q(\mu)=q}g_\mu^2.
@@ -121,7 +121,7 @@ These quantities measure the absolute squared gradient magnitude associated with
 
 ### 2. Center–Edge Gradient Bias
 
-To compare regions containing different numbers of parameters, let $S_i$ denote the set of parameters associated with region $i$. Define the mean per-parameter gradient energy in that region as
+To compare regions containing different numbers of parameters, let $$S_i$$ denote the set of parameters associated with region $$i$$. Define the mean per-parameter gradient energy in that region as
 
 $$
 \bar\Delta_i(\boldsymbol\theta)
@@ -129,7 +129,7 @@ $$
 \frac{1}{|S_i|}\sum_{\mu\in S_i}g_\mu^2.
 $$
 
-The spatial gradient bias between regions $i$ and $j$ is defined as
+The spatial gradient bias between regions $$i$$ and $$j$$ is defined as
 
 $$
 B_{i\to j}
@@ -161,13 +161,13 @@ $$
 H_{\mathrm{grad}}=-\sum_q f_q\log f_q,
 $$
 
-with $0\log 0=0$. This entropy approaches its maximum of $\log N$ for a spatially uniform energy distribution and is smaller when gradients are concentrated on a few qubits.
+with $$0\log 0=0$$. This entropy approaches its maximum of $$\log N$$ for a spatially uniform energy distribution and is smaller when gradients are concentrated on a few qubits.
 
 Like the center–edge bias, gradient entropy characterizes the distribution of gradient energy rather than its absolute scale.
 
 ### 4. Comparative Evaluation Protocol
 
-When additional block parameters $\boldsymbol\phi$ are introduced, I distinguish their gradients from those of the original brickwork parameters $\boldsymbol\theta$:
+When additional block parameters $$\boldsymbol\phi$$ are introduced, I distinguish their gradients from those of the original brickwork parameters $$\boldsymbol\theta$$:
 
 $$
 G_q^2=G_{q,\theta}^2+G_{q,\phi}^2.
@@ -177,7 +177,7 @@ This separation prevents gradients associated with newly introduced parameters f
 
 I also compare circuit layouts at matched cost values during optimization, rather than relying solely on comparisons at the same iteration. This helps separate changes in gradient distribution from differences in optimization progress.
 
-As a complementary diagnostic, I track the learning trajectories of individual bond observables, such as $\langle Z_q Z_{q+1}\rangle$, to examine how the local observables evolve across the circuit. For the studied window-local Ising cost, the bonds within the cost window approach their target values, while unconstrained edge bonds remain close to their initial values. This observation is specific to the objective used; it does not imply that the unconstrained bonds should converge to the same target.
+As a complementary diagnostic, I track the learning trajectories of individual bond observables, such as $$\langle Z_q Z_{q+1}\rangle$$, to examine how the local observables evolve across the circuit. For the studied window-local Ising cost, the bonds within the cost window approach their target values, while unconstrained edge bonds remain close to their initial values. This observation is specific to the objective used; it does not imply that the unconstrained bonds should converge to the same target.
 
 ---
 
@@ -207,7 +207,7 @@ At shallow depths, certain off-center block layouts enhanced the gradient energy
 
 At greater depths, however, this advantage diminished and could turn into a loss.
 
-At the investigated training depth of $L=2N+2$, none of the twelve layouts screened at initialization or the seven layouts evaluated at matched cost provided robust enhancement of the edge gradients of the shared brickwork parameters.
+At the investigated training depth of $$L=2N+2$$, none of the twelve layouts screened at initialization or the seven layouts evaluated at matched cost provided robust enhancement of the edge gradients of the shared brickwork parameters.
 
 These findings led me to investigate a more fundamental question:
 
@@ -219,7 +219,7 @@ These findings led me to investigate a more fundamental question:
 
 ### 1. General Gradient Representation
 
-Consider a parameterized quantum circuit $U(\boldsymbol{\theta})$ and a local cost observable $O$.
+Consider a parameterized quantum circuit $$U(\boldsymbol{\theta})$$ and a local cost observable $$O$$.
 
 The cost function is defined as
 
@@ -233,7 +233,7 @@ U(\boldsymbol{\theta})
 |0^{\otimes N}\rangle.
 $$
 
-The gradient associated with an individual parameter $\theta_\mu$ is
+The gradient associated with an individual parameter $$\theta_\mu$$ is
 
 $$
 g_\mu(\boldsymbol{\theta})
@@ -252,7 +252,7 @@ e^{-i\theta_\mu A_\mu/2}
 U_{<\mu},
 $$
 
-where $A_\mu$ is the Hermitian generator of the gate and $\theta_\mu$ occurs only in that gate.
+where $$A_\mu$$ is the Hermitian generator of the gate and $$\theta_\mu$$ occurs only in that gate.
 
 Defining the backward-propagated cost observable as
 
@@ -260,7 +260,7 @@ $$
 O_{>\mu}=U_{>\mu}^\dagger O U_{>\mu},
 $$
 
-and the forward-propagated quantum state immediately after the parameterized gate as $\rho_{\leq\mu}$, differentiation of the cost function gives the exact identity
+and the forward-propagated quantum state immediately after the parameterized gate as $$\rho_{\leq\mu}$$, differentiation of the cost function gives the exact identity
 
 $$
 g_\mu
@@ -350,7 +350,7 @@ g_\mu
 c_\alpha m_\alpha.
 $$
 
-Here, $c_\alpha$ represents the coefficient of a backward-propagated Pauli component, while $m_\alpha$ represents the expectation value of the corresponding gradient observable in the forward-propagated state.
+Here, $$c_\alpha$$ represents the coefficient of a backward-propagated Pauli component, while $$m_\alpha$$ represents the expectation value of the corresponding gradient observable in the forward-propagated state.
 
 Squaring the gradient gives
 
@@ -403,7 +403,7 @@ $$
 \mathbb E[D_\mu].
 $$
 
-For a Pauli cost observable $O=aP_0$, the gradient second moment admits an exact probabilistic representation:
+For a Pauli cost observable $$O=aP_0$$, the gradient second moment admits an exact probabilistic representation:
 
 $$
 \boxed{
@@ -413,8 +413,8 @@ $$
 
 where:
 
-- **Operator reach ($R_\mu$):** the probability that a backward-propagated Pauli path anticommutes with the gate generator.
-- **State visibility ($V_\mu$):** the conditional probability that the resulting Pauli path is visible to the input state, given that the anticommutation condition is satisfied.
+- **Operator reach ($$R_\mu$$):** the probability that a backward-propagated Pauli path anticommutes with the gate generator.
+- **State visibility ($$V_\mu$$):** the conditional probability that the resulting Pauli path is visible to the input state, given that the anticommutation condition is satisfied.
 
 For the computational-basis input state, this visibility condition corresponds to the Pauli path reaching the input as a string consisting only of identity and Z operators.
 
@@ -473,9 +473,9 @@ $$
 \pi^*(\alpha)=\frac{1}{4^N-1}
 $$
 
-is stationary. For the layouts examined, the Pauli-path distribution converges to this stationary distribution as circuit depth increases at fixed $N$.
+is stationary. For the layouts examined, the Pauli-path distribution converges to this stationary distribution as circuit depth increases at fixed $$N$$.
 
-For the input state $|0\rangle^{\otimes N}$, a nonidentity Pauli string has a nonzero expectation value only if it consists entirely of $I$ and $Z$ operators. There are $2^N-1$ such strings among the $4^N-1$ nonidentity strings. Hence, at stationarity,
+For the input state $$|0\rangle^{\otimes N}$$, a nonidentity Pauli string has a nonzero expectation value only if it consists entirely of $$I$$ and $$Z$$ operators. There are $$2^N-1$$ such strings among the $$4^N-1$$ nonidentity strings. Hence, at stationarity,
 
 $$
 \Pr_{\pi^*}(\mathsf Z_{\mathrm{in}})
@@ -501,7 +501,7 @@ $$
 \mathbb E[g_\mu^2]\simeq\frac{a^2}{2(2^N+1)}.
 $$
 
-For a normalized Pauli cost, such as the global observable $O=Z^{\otimes N}$, this is exponentially small in the number of qubits.
+For a normalized Pauli cost, such as the global observable $$O=Z^{\otimes N}$$, this is exponentially small in the number of qubits.
 
 ### Implications for Circuit Modifications
 
@@ -509,7 +509,7 @@ The inserted blocks preserve the uniform stationary distribution and the full dy
 
 This explains the common deep-circuit plateau observed for the baseline and central-block circuits with a global cost observable. The result also clarifies the distinction between reshaping finite-depth spatial gradient distributions and mitigating the asymptotic barren plateau.
 
-The stationary analysis concerns increasing depth at fixed system size. It does not establish a mixing-time bound uniform in $N$, or prove that circuits of depth $L=2N+2$ are in the stationary regime for all system sizes.
+The stationary analysis concerns increasing depth at fixed system size. It does not establish a mixing-time bound uniform in $$N$$, or prove that circuits of depth $$L=2N+2$$ are in the stationary regime for all system sizes.
 
 ---
 
@@ -570,11 +570,11 @@ $$
 
 The three factors have distinct mathematical interpretations:
 
-- **Backward operator weight ($W_\mu$):** the total squared coefficient weight of Pauli components that anticommute with the gate generator.
+- **Backward operator weight ($$W_\mu$$):** the total squared coefficient weight of Pauli components that anticommute with the gate generator.
 
-- **Incoherent state visibility ($D_\mu/W_\mu$):** the weighted mean of squared expectation values of the corresponding gradient observables in the forward-propagated state.
+- **Incoherent state visibility ($$D_\mu/W_\mu$$):** the weighted mean of squared expectation values of the corresponding gradient observables in the forward-propagated state.
 
-- **Coherent interference ($\chi_\mu$):** the net reinforcement or cancellation among individual Pauli contributions.
+- **Coherent interference ($$\chi_\mu$$):** the net reinforcement or cancellation among individual Pauli contributions.
 
 In particular,
 
@@ -607,7 +607,7 @@ These results indicate that the spatial structure of gradients during optimizati
 
 ## Quantitative Analysis of Gradient Imbalance During Optimization
 
-To quantify the relative contributions of the three factors, I extended the decomposition to regional gradient statistics. For region $i$, let $\overline W_i$, $\overline D_i$, and $\overline{g^2}_i$ denote the per-parameter averages of the corresponding quantities, further averaged over independent runs.
+To quantify the relative contributions of the three factors, I extended the decomposition to regional gradient statistics. For region $$i$$, let $$\overline W_i$$, $$\overline D_i$$, and $$\overline{g^2}_i$$ denote the per-parameter averages of the corresponding quantities, further averaged over independent runs.
 
 Where the relevant denominators are positive, define
 
@@ -634,11 +634,11 @@ B_{\mathrm{center}\to\mathrm{edge}}
 \end{aligned}
 $$
 
-Here, $c$ and $e$ denote the center and edge regions, respectively. The quantities $\overline V_i$ and $\overline\chi_i$ are ratios of aggregated quantities, not arithmetic means of the individual visibility or interference factors.
+Here, $$c$$ and $$e$$ denote the center and edge regions, respectively. The quantities $$\overline V_i$$ and $$\overline\chi_i$$ are ratios of aggregated quantities, not arithmetic means of the individual visibility or interference factors.
 
 In a separate set of 16 paired Adam training runs for the 10-qubit baseline circuit, the measured decomposition was as follows:
 
-| Contribution to Center–Edge Bias | Initialization | At Matched Cost ($C\leq-0.9$) |
+| Contribution to Center–Edge Bias | Initialization | At Matched Cost ($$C\leq-0.9$$) |
 | --- | ---: | ---: |
 | Backward operator weight | 0.273 | 0.336 |
 | Incoherent state visibility | 0.039 | 0.132 |
