@@ -25,10 +25,10 @@ I still have the certificates from that trip, which remind me of my childhood cu
 
 <div class="row">
   <div class="col-sm mt-3 mt-md-0">
-    {% include figure.liquid loading="lazy" path="assets/img/misc/NASA_winter_camp_2.JPEG" title="International Space Station educational certificate" class="img-fluid rounded z-depth-1" %}
+    {% include figure.liquid loading="lazy" path="assets/img/misc/NASA_winter_camp_2.jpeg" title="International Space Station educational certificate" class="img-fluid rounded z-depth-1" %}
   </div>
   <div class="col-sm mt-3 mt-md-0">
-    {% include figure.liquid loading="lazy" path="assets/img/misc/NASA_winter_camp_3.JPEG" title="Camp Kennedy Space Center graduation certificate" class="img-fluid rounded z-depth-1" %}
+    {% include figure.liquid loading="lazy" path="assets/img/misc/NASA_winter_camp_3.jpeg" title="Camp Kennedy Space Center graduation certificate" class="img-fluid rounded z-depth-1" %}
   </div>
 </div>
 
