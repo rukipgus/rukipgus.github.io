@@ -11,9 +11,11 @@ related_publications: false
 
 ## Overview
 
-My current research focuses on developing hybrid quantum-classical algorithms for the **Shortest Vector Problem (SVP)** by integrating quantum optimization with classical lattice reduction methods.
+My primary objective was to develop a hybrid quantum-classical algorithm for the **Shortest Vector Problem (SVP)** under practical quantum resource constraints.
 
-The primary objective is to investigate whether quantum optimization can reduce the computational requirements of classical lattice algorithms under practical quantum resource constraints.
+I independently developed the algorithm at Qunova Computing by integrating quantum optimization with classical lattice reduction methods.
+
+Preliminary numerical results show that the algorithm requires **approximately half the BKZ block size of classical progressive BKZ** on the tested instances. This reduction provides a promising indication of the **potential for quantum advantage over classical progressive BKZ**.
 
 ---
 
