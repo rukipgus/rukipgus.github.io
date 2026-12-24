@@ -7,6 +7,34 @@ nav: true
 nav_order: 5
 ---
 
+## Early Scientific Experiences
+
+### Kennedy Space Center (2008)
+
+During middle school, I was selected through a university-affiliated
+gifted education program in South Korea and received financial support
+to participate in an educational camp at NASA's Kennedy Space Center
+in Florida.
+
+As part of the program, I had the opportunity to see actual
+International Space Station (ISS) hardware at the Space Station
+Payload Processing Facility and learn about the station's components.
+
+This remains one of my most memorable childhood experiences
+and an early opportunity to explore science and engineering
+beyond the classroom.
+
+<div class="row">
+  <div class="col-sm mt-3 mt-md-0">
+    {% include figure.liquid loading="lazy" path="assets/img/misc/nasa-iss.jpeg" title="International Space Station educational certificate (2008)" class="img-fluid rounded z-depth-1" %}
+  </div>
+  <div class="col-sm mt-3 mt-md-0">
+    {% include figure.liquid loading="lazy" path="assets/img/misc/nasa-camp.jpeg" title="Camp Kennedy Space Center graduation certificate (2008)" class="img-fluid rounded z-depth-1" %}
+  </div>
+</div>
+
+---
+
 ## Travel & Photography
 
 I enjoy traveling and taking photographs, especially of places and moments that feel different from everyday life.
